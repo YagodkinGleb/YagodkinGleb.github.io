@@ -1,8 +1,8 @@
 export const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 export const levels = {
-  easy: { label: '�񣪠�', clues: 42 },
-  medium: { label: '�।���', clues: 34 },
-  hard: { label: '�������', clues: 27 },
+  easy: { label: 'Лёгкая', clues: 42 },
+  medium: { label: 'Средняя', clues: 34 },
+  hard: { label: 'Сложная', clues: 27 },
 };
 
 const all = 0b1111111110;

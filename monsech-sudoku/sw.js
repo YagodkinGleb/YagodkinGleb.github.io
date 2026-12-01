@@ -1,4 +1,4 @@
-const cacheName = 'sudoku-offline-v2';
+const cacheName = 'sudoku-offline-v3';
 const appFiles = [
   './index.html', './style.css?v=2', './app.js', './puzzle.js', './mons-crew.webp',
   './app.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',

@@ -104,11 +104,11 @@ function renderCell(cell, index) {
   cell.tabIndex = index === (active ?? game.clues.indexOf(0)) ? 0 : -1;
   cell.setAttribute('aria-pressed', String(active === index));
 
-  const position = '��ப� ' + (row(index) + 1) + ', �⮫��� ' + (column(index) + 1);
+  const position = 'Строка ' + (row(index) + 1) + ', столбец ' + (column(index) + 1);
   if (digit || !pencilMarks) {
     cell.textContent = digit || '';
-    const value = digit ? String(digit) : '����';
-    const status = given ? ', ������' : wrong ? ', �訡��' : '';
+    const value = digit ? String(digit) : 'пусто';
+    const status = given ? ', задано' : wrong ? ', ошибка' : '';
     cell.setAttribute('aria-label', position + ', ' + value + status);
     return;
   }
@@ -126,7 +126,7 @@ function renderCell(cell, index) {
     grid.append(mark);
   }
   cell.replaceChildren(grid);
-  cell.setAttribute('aria-label', position + ', ����⪨ ' + marked.join(', '));
+  cell.setAttribute('aria-label', position + ', заметки ' + marked.join(', '));
 }
 
 function render(message) {
@@ -150,14 +150,14 @@ function render(message) {
     const digit = index + 1;
     const remaining = totals[digit];
     key.disabled = game.finished || !remaining;
-    key.setAttribute('aria-label', digit + ', ��⠫��� ' + remaining);
+    key.setAttribute('aria-label', digit + ', осталось ' + remaining);
     count.textContent = remaining;
   });
 
   feedback.classList.toggle('success', game.finished);
-  feedback.textContent = game.finished ? '��⮢�! �㤮�� �襭�.' :
-    message ?? (game.notesMode ? '����� ����⮪ ������.' :
-      active === null ? '�롥� �����, ��⥬ ����� ����.' : '');
+  feedback.textContent = game.finished ? 'Готово! Судоку решено.' :
+    message ?? (game.notesMode ? 'Режим заметок включён.' :
+      active === null ? 'Выбери клетку, затем нажми цифру.' : '');
 }
 
 function selectCell(index) {
@@ -195,18 +195,18 @@ function enter(digit) {
   const active = game.selected;
   if (game.finished) return;
   if (active === null) {
-    render('���砫� �롥� �����.');
+    render('Сначала выбери клетку.');
     return;
   }
   if (game.clues[active]) {
-    render('�� ��� ������. �롥� ����� �����.');
+    render('Эта цифра задана. Выбери другую клетку.');
     return;
   }
   if (keys[digit - 1].key.disabled) return;
 
   if (game.notesMode) {
     if (game.values[active]) {
-      render('��� ����⪨ �롥� ������ �����.');
+      render('Для заметки выбери пустую клетку.');
       return;
     }
     prepareMove(active);
@@ -216,7 +216,7 @@ function enter(digit) {
     if (game.values[active] === digit) return;
     prepareMove(active);
     putDigit(active, digit);
-    render(digit !== game.solution[active] ? '�� ��� � �� ���室��.' : undefined);
+    render(digit !== game.solution[active] ? 'Эта цифра сюда не подходит.' : undefined);
   }
   writeSave();
 }
@@ -237,7 +237,7 @@ function undoMove() {
   const shouldResume = game.finished;
   Object.assign(game, previous, { finished: false });
   if (shouldResume && !document.hidden) clockStart = performance.now();
-  render('��� �⬥��.');
+  render('Ход отменён.');
   writeSave();
 }
 
@@ -245,7 +245,7 @@ undo.addEventListener('click', undoMove);
 erase.addEventListener('click', clearCell);
 notes.addEventListener('click', () => {
   game.notesMode = !game.notesMode;
-  render(game.notesMode ? '����� ����⮪ ������.' : '����� ����⮪ �몫�祭.');
+  render(game.notesMode ? 'Режим заметок включён.' : 'Режим заметок выключен.');
   writeSave();
 });
 hint.addEventListener('click', () => {
@@ -256,13 +256,13 @@ hint.addEventListener('click', () => {
   prepareMove(index);
   game.selected = index;
   putDigit(index, game.solution[index]);
-  render('�ࠢ��쭠� ��� ����⠢����.');
+  render('Правильная цифра подставлена.');
   writeSave();
 });
 
 byId('new-game').addEventListener('click', () => {
   byId('dialog-description').textContent = game.started && !game.finished ?
-    '����� ��� ������� ⥪���� �����. �롥� ᫮������.' : '�롥� �஢��� ᫮�����.';
+    'Новая игра заменит текущую партию. Выбери сложность.' : 'Выбери уровень сложности.';
   dialog.returnValue = 'cancel';
   dialog.showModal();
 });

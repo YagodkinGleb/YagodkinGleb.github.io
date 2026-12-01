@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f4eff9">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="�����-�㤮��">
-  <meta name="description" content="�����-�㤮�� � �६� �஢�ﬨ, ����⪠�� � ���᪠�����.">
-  <title>�����-�㤮��</title>
+  <meta name="apple-mobile-web-app-title" content="Монсеч-судоку">
+  <meta name="description" content="Монсеч-судоку с тремя уровнями, заметками и подсказками.">
+  <title>Монсеч-судоку</title>
   <link rel="manifest" href="./app.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-180.png">
@@ -19,9 +19,9 @@
   <main class="game">
     <header class="masthead">
       <div class="masthead-copy">
-        <h1>�����-<wbr><span>�㤮��</span></h1>
+        <h1>Монсеч-<wbr><span>судоку</span></h1>
         <button class="new-game" id="new-game" type="button" aria-haspopup="dialog">
-          <span class="plus" aria-hidden="true">+</span> ����� ���
+          <span class="plus" aria-hidden="true">+</span> Новая игра
         </button>
       </div>
       <div class="portrait" aria-hidden="true">
@@ -30,32 +30,32 @@
     </header>
 
     <dl class="stats">
-      <div><dt>�஢���</dt><dd id="level"></dd></div>
-      <div><dt>�६�</dt><dd id="timer">00:00</dd></div>
-      <div><dt>�訡��</dt><dd id="mistakes">0</dd></div>
+      <div><dt>Уровень</dt><dd id="level"></dd></div>
+      <div><dt>Время</dt><dd id="timer">00:00</dd></div>
+      <div><dt>Ошибки</dt><dd id="mistakes">0</dd></div>
     </dl>
 
-    <div class="board" id="board" role="group" aria-label="���� �㤮��"></div>
-    <div class="actions" role="group" aria-label="����⢨�">
-      <button type="button" id="undo"><span aria-hidden="true" class="symbol">?</span>�⬥��</button>
-      <button type="button" id="erase"><span aria-hidden="true" class="symbol">?</span>�����</button>
-      <button type="button" id="notes" aria-pressed="false"><span aria-hidden="true" class="symbol">?</span>����⪨</button>
-      <button type="button" id="hint"><span aria-hidden="true" class="symbol">?</span>���᪠���</button>
+    <div class="board" id="board" role="group" aria-label="Поле судоку"></div>
+    <div class="actions" role="group" aria-label="Действия">
+      <button type="button" id="undo"><span aria-hidden="true" class="symbol">↶</span>Отмена</button>
+      <button type="button" id="erase"><span aria-hidden="true" class="symbol">⌫</span>Стереть</button>
+      <button type="button" id="notes" aria-pressed="false"><span aria-hidden="true" class="symbol">✎</span>Заметки</button>
+      <button type="button" id="hint"><span aria-hidden="true" class="symbol">✧</span>Подсказка</button>
     </div>
-    <div class="keypad" id="keypad" role="group" aria-label="����� ��� �����"></div>
-    <p class="feedback" id="feedback" role="status">�롥� �����, ��⥬ ����� ����.</p>
+    <div class="keypad" id="keypad" role="group" aria-label="Цифры для ввода"></div>
+    <p class="feedback" id="feedback" role="status">Выбери клетку, затем нажми цифру.</p>
   </main>
 
   <dialog id="new-dialog" aria-labelledby="dialog-title">
     <form method="dialog">
-      <h2 id="dialog-title">����� ���</h2>
-      <p id="dialog-description">�롥� �஢��� ᫮�����.</p>
+      <h2 id="dialog-title">Новая игра</h2>
+      <p id="dialog-description">Выбери уровень сложности.</p>
       <div class="levels">
-        <button type="submit" value="easy">�񣪠�</button>
-        <button type="submit" value="medium">�।���</button>
-        <button type="submit" value="hard">�������</button>
+        <button type="submit" value="easy">Лёгкая</button>
+        <button type="submit" value="medium">Средняя</button>
+        <button type="submit" value="hard">Сложная</button>
       </div>
-      <button class="cancel" type="submit" value="cancel" autofocus>�⬥��</button>
+      <button class="cancel" type="submit" value="cancel" autofocus>Отмена</button>
     </form>
   </dialog>
 </body>
