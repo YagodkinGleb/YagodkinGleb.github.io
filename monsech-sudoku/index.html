@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4eff9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="�����-�㤮��">
+  <meta name="description" content="�����-�㤮�� � �६� �஢�ﬨ, ����⪠�� � ���᪠�����.">
+  <title>�����-�㤮��</title>
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="game">
+    <header class="masthead">
+      <div class="masthead-copy">
+        <h1>�����-<wbr><span>�㤮��</span></h1>
+        <button class="new-game" id="new-game" type="button" aria-haspopup="dialog">
+          <span class="plus" aria-hidden="true">+</span> ����� ���
+        </button>
+      </div>
+      <div class="portrait" aria-hidden="true">
+        <img src="./mons-crew.webp" alt="" width="336" height="336" fetchpriority="high">
+      </div>
+    </header>
+
+    <dl class="stats">
+      <div><dt>�஢���</dt><dd id="level"></dd></div>
+      <div><dt>�६�</dt><dd id="timer">00:00</dd></div>
+      <div><dt>�訡��</dt><dd id="mistakes">0</dd></div>
+    </dl>
+
+    <div class="board" id="board" role="group" aria-label="���� �㤮��"></div>
+    <div class="actions" role="group" aria-label="����⢨�">
+      <button type="button" id="undo"><span aria-hidden="true" class="symbol">?</span>�⬥��</button>
+      <button type="button" id="erase"><span aria-hidden="true" class="symbol">?</span>�����</button>
+      <button type="button" id="notes" aria-pressed="false"><span aria-hidden="true" class="symbol">?</span>����⪨</button>
+      <button type="button" id="hint"><span aria-hidden="true" class="symbol">?</span>���᪠���</button>
+    </div>
+    <div class="keypad" id="keypad" role="group" aria-label="����� ��� �����"></div>
+    <p class="feedback" id="feedback" role="status">�롥� �����, ��⥬ ����� ����.</p>
+  </main>
+
+  <dialog id="new-dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title">����� ���</h2>
+      <p id="dialog-description">�롥� �஢��� ᫮�����.</p>
+      <div class="levels">
+        <button type="submit" value="easy">�񣪠�</button>
+        <button type="submit" value="medium">�।���</button>
+        <button type="submit" value="hard">�������</button>
+      </div>
+      <button class="cancel" type="submit" value="cancel" autofocus>�⬥��</button>
+    </form>
+  </dialog>
+</body>
+</html>
